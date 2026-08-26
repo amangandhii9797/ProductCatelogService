@@ -1,4 +1,6 @@
-package org.example.productcatalogservice_june2026.controllers;
+package org.example.productcatelogservice.Controllers;
+
+
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

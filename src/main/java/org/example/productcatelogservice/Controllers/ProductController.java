@@ -21,6 +21,7 @@ import java.util.List;
 public class ProductController {
 
     @Autowired
+    //@Qualifier("fkps")
     private IProductService productService;
 
     @GetMapping()
@@ -34,6 +35,13 @@ public class ProductController {
             productDtos.add(productDto);
         }
         return productDtos;
+    }
+
+    @GetMapping("/{productId}/{userId}")
+    public ProductDto getProductBasedOnUserRole(@PathVariable Long productId,
+                                                @PathVariable Long userId) {
+        Product product = productService.getProductBasedOnUserRole(productId, userId);
+        return from(product);
     }
 
     @GetMapping("{id}")
@@ -89,7 +97,7 @@ public class ProductController {
     }
 
 
-    private Product from(ProductDto productDto) {
+    public Product from(ProductDto productDto) {
         Product product = new Product();
         product.setId(productDto.getId());
         product.setName(productDto.getName());
@@ -105,7 +113,7 @@ public class ProductController {
         return product;
     }
 
-    private ProductDto from(Product product) {
+    public ProductDto from(Product product) {
         ProductDto productDto = new ProductDto();
         productDto.setName(product.getName());
         productDto.setId(product.getId());
